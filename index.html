@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlatFinder — Find Your Perfect Rental Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🏠</span>
+                <span class="logo-text">Flat<span class="highlight">Finder</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="listings.html">Browse Flats</a></li>
+                <li><a href="post-listing.html">List Your Flat</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="openModal('loginModal')">Log In</button>
+                <button class="btn btn-primary" onclick="openModal('signupModal')">Sign Up</button>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="listings.html">Browse Flats</a></li>
+            <li><a href="post-listing.html">List Your Flat</a></li>
+            <li><a href="#" onclick="openModal('loginModal')">Log In</a></li>
+            <li><a href="#" onclick="openModal('signupModal')">Sign Up</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>Find Your <span class="highlight">Dream Flat</span> Today</h1>
+            <p class="hero-subtitle">Thousands of verified rental listings across the city. Your next home is just a search away.</p>
+            
+            <div class="search-box">
+                <div class="search-row">
+                    <div class="search-field">
+                        <label>📍 Location</label>
+                        <input type="text" placeholder="Enter city or neighborhood" id="heroLocation">
+                    </div>
+                    <div class="search-field">
+                        <label>🏷️ Budget</label>
+                        <select id="heroBudget">
+                            <option value="">Any Price</option>
+                            <option value="5000-10000">₹5,000 – ₹10,000</option>
+                            <option value="10000-20000">₹10,000 – ₹20,000</option>
+                            <option value="20000-35000">₹20,000 – ₹35,000</option>
+                            <option value="35000-50000">₹35,000 – ₹50,000</option>
+                            <option value="50000+">₹50,000+</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label>🛏️ BHK Type</label>
+                        <select id="heroBHK">
+                            <option value="">Any Type</option>
+                            <option value="1">1 BHK</option>
+                            <option value="2">2 BHK</option>
+                            <option value="3">3 BHK</option>
+                            <option value="4">4+ BHK</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-search" onclick="performSearch()">
+                        🔍 Search
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-target="12500">0</span>+
+                    <span class="stat-label">Listings</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="8200">0</span>+
+                    <span class="stat-label">Happy Tenants</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="350">0</span>+
+                    <span class="stat-label">Cities</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section class="section featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>🔥 Featured Flats</h2>
+                <p>Hand-picked, verified rental listings just for you</p>
+            </div>
+            <div class="listings-grid" id="featuredListings">
+                <!-- Populated by JS -->
+            </div>
+            <div class="section-cta">
+                <a href="listings.html" class="btn btn-primary btn-lg">View All Listings →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Renting a flat has never been easier</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">🔍</div>
+                    <div class="step-number">1</div>
+                    <h3>Search</h3>
+                    <p>Browse thousands of verified listings filtered by location, budget, and preferences.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">📅</div>
+                    <div class="step-number">2</div>
+                    <h3>Schedule Visit</h3>
+                    <p>Book a visit to your shortlisted flats at a time that works for you.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">📝</div>
+                    <div class="step-number">3</div>
+                    <h3>Finalize</h3>
+                    <p>Sign the agreement digitally and move into your new home hassle-free.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Locations -->
+    <section class="section popular-locations">
+        <div class="container">
+            <div class="section-header">
+                <h2>🌆 Popular Locations</h2>
+                <p>Explore flats in top cities</p>
+            </div>
+            <div class="locations-grid">
+                <div class="location-card" onclick="searchByCity('Mumbai')">
+                    <div class="location-image" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <span class="location-emoji">🏙️</span>
+                    </div>
+                    <div class="location-info">
+                        <h3>Mumbai</h3>
+                        <p>2,450+ flats</p>
+                    </div>
+                </div>
+                <div class="location-card" onclick="searchByCity('Delhi')">
+                    <div class="location-image" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <span class="location-emoji">🏛️</span>
+                    </div>
+                    <div class="location-info">
+                        <h3>Delhi</h3>
+                        <p>3,100+ flats</p>
+                    </div>
+                </div>
+                <div class="location-card" onclick="searchByCity('Bangalore')">
+                    <div class="location-image" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <span class="location-emoji">💻</span>
+                    </div>
+                    <div class="location-info">
+                        <h3>Bangalore</h3>
+                        <p>2,800+ flats</p>
+                    </div>
+                </div>
+                <div class="location-card" onclick="searchByCity('Hyderabad')">
+                    <div class="location-image" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <span class="location-emoji">🕌</span>
+                    </div>
+                    <div class="location-info">
+                        <h3>Hyderabad</h3>
+                        <p>1,900+ flats</p>
+                    </div>
+                </div>
+                <div class="location-card" onclick="searchByCity('Pune')">
+                    <div class="location-image" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                        <span class="location-emoji">🌿</span>
+                    </div>
+                    <div class="location-info">
+                        <h3>Pune</h3>
+                        <p>1,650+ flats</p>
+                    </div>
+                </div>
+                <div class="location-card" onclick="searchByCity('Chennai')">
+                    <div class="location-image" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">
+                        <span class="location-emoji">🏖️</span>
+                    </div>
+                    <div class="location-info">
+                        <h3>Chennai</h3>
+                        <p>1,200+ flats</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>💬 What Tenants Say</h2>
+                <p>Real reviews from real renters</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Found my dream 2BHK in Koramangala within 3 days! The virtual tour feature saved me so much time."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PR</div>
+                        <div>
+                            <strong>Priya Reddy</strong>
+                            <span>Bangalore</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"As a landlord, listing my flat was incredibly easy. Got genuine tenants within a week. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AK</div>
+                        <div>
+                            <strong>Amit Kumar</strong>
+                            <span>Delhi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"The verified listings gave me confidence. No broker hassles and transparent pricing. Best rental platform!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div>
+                            <strong>Sneha Mehta</strong>
+                            <span>Mumbai</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Have a flat to rent out?</h2>
+                <p>List your property for free and connect with thousands of verified tenants.</p>
+                <a href="post-listing.html" class="btn btn-white btn-lg">List Your Flat — Free →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <span class="logo-icon">🏠</span>
+                        <span class="logo-text">Flat<span class="highlight">Finder</span></span>
+                    </div>
+                    <p>India's most trusted platform for renting flats. Verified listings, zero brokerage.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="listings.html">Browse Flats</a></li>
+                        <li><a href="post-listing.html">List Your Flat</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Popular Cities</h4>
+                    <ul>
+                        <li><a href="#">Flats in Mumbai</a></li>
+                        <li><a href="#">Flats in Delhi</a></li>
+                        <li><a href="#">Flats in Bangalore</a></li>
+                        <li><a href="#">Flats in Pune</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>📧 hello@flatfinder.in</li>
+                        <li>📞 +91 98765 43210</li>
+                        <li>📍 Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FlatFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            <h2>Welcome Back!</h2>
+            <p>Log in to your FlatFinder account</p>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Log In</button>
+            </form>
+            <p class="modal-footer-text">Don't have an account? <a href="#" onclick="switchModal('loginModal','signupModal')">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('signupModal')">&times;</button>
+            <h2>Create Account</h2>
+            <p>Join FlatFinder today</p>
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="+91 98765 43210" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label class="radio-group-label">I am a:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="role" value="tenant" checked> Tenant</label>
+                        <label><input type="radio" name="role" value="owner"> Owner</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+            </form>
+            <p class="modal-footer-text">Already have an account? <a href="#" onclick="switchModal('signupModal','loginModal')">Log In</a></p>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+
